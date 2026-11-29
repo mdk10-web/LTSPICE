@@ -1,18 +1,19 @@
-﻿# EC2L104 — 65nm BSIM4 Characterization (LTspice + Python)
+﻿# EC2L104 — LTspice Lab Repository
 
-Standardized lab repository using `Qn/` per section and `Qn/python/` for automated LTspice `.txt` parsing, current normalization ($W_{\text{eff}} = 0.99\text{ \mu m}$), metric extraction, and plotting.
+Lab organization and automated Python analysis across sections `Q1` through `Q7`, standardized with effective channel width normalization $W_{\mathrm{eff}} = 0.99\,\mu\mathrm{m}$.
 
-## Repository Layout
-
-* `Q1/` — Section S1 files
-* `Q2/` & `Q2/python/` — Section S2 files (`s2.asc`, `s2.txt`) and analysis scripts
-* `Q3/` & `Q3/python/` — Section S3 files (`s3.asc`, `s3.txt`), `s3_output_char.py` ($I_{D,\max}$, $g_{ds}$, $r_o$, $|V_A|$), and `s3_output.png`
-* `Q4/` & `Q4/python/` — Section S4 files (`s4.asc`, `s4ex1.txt`, `s4ex2.asc`, `s4ex2.txt`), `s4_analysis.py`, `s4ex1_plot.png`, and `s4ex2_plot.png`
+## Repository Structure
+* `Q1/`–`Q4/`: Earlier lab sections with schematics, sweep data, and Python analysis scripts (`s3_output_char.py`, `s4_analysis.py`).
+* `Q5/`: Plot and sweep data (`Final_Plots.txt`, `S5_exp01.png`–`S5_exp08.png`) and `python/s5_parse_norm.py`.
+* `Q6/`: Model fitting netlists and models (`s6_fit.cir`, `s6_fit_initiay.cir`, `nfit.pm`) and `python/s6_fit_check.py`.
+* `Q7/`: Model variants (`65nm_bulk.pm`, `nfit.pm`, `uaubzero.pm`, `vsat100.pm`), operating-point analysis (`Operation point analysis.txt`), and `python/s7_op_compare.py`.
 
 ## Running Analysis Scripts
-
 From the repository root in PowerShell:
 
 ```powershell
 py -3 .\Q3\python\s3_output_char.py
 py -3 .\Q4\python\s4_analysis.py
+py -3 .\Q5\python\s5_parse_norm.py
+py -3 .\Q6\python\s6_fit_check.py
+py -3 .\Q7\python\s7_op_compare.py
